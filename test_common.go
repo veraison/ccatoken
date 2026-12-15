@@ -137,7 +137,7 @@ var (
 	{
 	  "cca-platform-token": {
 		"cca-platform-profile": "tag:arm.com,2023:cca_platform#1.0.0",
-		"cca-platform-challenge": "95Ub6AH+frD8OVYQcFjJFhNO4MZfddA3Fb8juWoXhNvKnP6P6hxG7/i/Y8RniYjQKr8aCr5ycn5joaT1a5v3nw==",
+		"cca-platform-challenge": "95Ub6AH-frD8OVYQcFjJFhNO4MZfddA3Fb8juWoXhNvKnP6P6hxG7_i_Y8RniYjQKr8aCr5ycn5joaT1a5v3nw",
 		"cca-platform-implementation-id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
 		"cca-platform-instance-id": "AQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC",
 		"cca-platform-config": "AQID",
@@ -153,7 +153,7 @@ var (
 	  },
 	  "cca-realm-delegated-token": {
 		"cca-realm-profile": "tag:arm.com,2023:realm#1.0.0",
-		"cca-realm-challenge": "QUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQg==",
+		"cca-realm-challenge": "QUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQg",
 		"cca-realm-personalization-value": "QURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBRA==",
 		"cca-realm-initial-measurement": "Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQw==",
 		"cca-realm-extensible-measurements": [
@@ -171,7 +171,7 @@ var (
 	testCombinedClaimsJSONMissingPlatform = `
 	{
 	  "cca-realm-delegated-token": {
-		"cca-realm-challenge": "QUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQg==",
+		"cca-realm-challenge": "QUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQkFCQUJBQg",
 		"cca-realm-personalization-value": "QURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBREFEQURBRA==",
 		"cca-realm-initial-measurement": "Q0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQw==",
 		"cca-realm-extensible-measurements": [
@@ -190,7 +190,7 @@ var (
 	{
 	  "cca-platform-token": {
 		"cca-platform-profile": "http://arm.com/CCA-SSD/1.0.0",
-		"cca-platform-challenge": "GiYROaq2dsJjIkODmlmKF+ZKgB+Xc3EGpwk/5Ilj71s/yc4A2WZsgA8MJgfddE3tSfarRAhlK71IP0zKrE6aiA==",
+		"cca-platform-challenge": "GiYROaq2dsJjIkODmlmKF-ZKgB-Xc3EGpwk_5Ilj71s_yc4A2WZsgA8MJgfddE3tSfarRAhlK71IP0zKrE6aiA",
 		"cca-platform-implementation-id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
 		"cca-platform-instance-id": "AQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC",
 		"cca-platform-config": "AQID",

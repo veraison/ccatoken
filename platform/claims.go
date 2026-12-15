@@ -156,9 +156,12 @@ func (c *Claims) SetInstID(v []byte) error {
 		return err
 	}
 
-	ueid := eat.UEID(v)
+	ueid, err := eat.UEIDFromBytes(v)
+	if err != nil {
+		return err
+	}
 
-	c.InstID = &ueid
+	c.InstID = ueid
 
 	return nil
 }
@@ -303,7 +306,7 @@ func (c *Claims) GetNonce() ([]byte, error) {
 		return nil, fmt.Errorf("%w: got %d nonces, want 1", psatoken.ErrWrongSyntax, l)
 	}
 
-	n := v.GetI(0)
+	n := v.Get(0)
 	if err := psatoken.ValidateNonce(n); err != nil {
 		return nil, err
 	}
@@ -318,11 +321,11 @@ func (c *Claims) GetInstID() ([]byte, error) {
 		return nil, psatoken.ErrMandatoryClaimMissing
 	}
 
-	if err := psatoken.ValidateInstID(*v); err != nil {
+	if err := psatoken.ValidateInstID(v.Bytes()); err != nil {
 		return nil, err
 	}
 
-	return *v, nil
+	return v.Bytes(), nil
 }
 
 func (c *Claims) GetVSI() (string, error) {

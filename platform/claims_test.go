@@ -255,7 +255,7 @@ func Test_CCAPlatform_MarshalJSON_ok(t *testing.T) {
 
 	expected := `{
 	   "cca-platform-profile": "tag:arm.com,2023:cca_platform#1.0.0",
-	   "cca-platform-challenge":  "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+	   "cca-platform-challenge":  "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
 	   "cca-platform-implementation-id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
 	   "cca-platform-instance-id": "AQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC",
 	   "cca-platform-config": "AQID",
@@ -286,7 +286,7 @@ func Test_CCAPlatform_MarshalJSON_not_ok(t *testing.T) {
 func Test_CCAPlatform_UnmarshalJSON_ok(t *testing.T) {
 	tv := `{
 		"cca-platform-profile": "http://arm.com/CCA-SSD/1.0.0",
-		"cca-platform-challenge":  "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+		"cca-platform-challenge":  "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
 		"cca-platform-implementation-id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
 		"cca-platform-instance-id": "AQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC",
 		"cca-platform-config": "AQID",
