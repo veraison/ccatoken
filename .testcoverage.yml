@@ -1,0 +1,11 @@
+# coverage.out is generated during make coverage
+profile: coverage.out
+
+exclude:
+  paths:
+    - ^cbor.go
+
+threshold:
+  package: 80.0
+  total: 85.0
+

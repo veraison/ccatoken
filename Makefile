@@ -3,29 +3,20 @@
 export GO111MODULE := on
 export SHELL := /bin/bash
 
-GOPKG := github.com/veraison/ccatoken
-GOPKG += github.com/veraison/ccatoken/platform
-GOPKG += github.com/veraison/ccatoken/realm
+GO_SRCS = $(wildcard ./*.go encoding/*.go platform/*.go realm/*.go)
 
+include mk/cover.mk
 include mk/lint.mk
 
+GOTESTFLAGS ?=
 
-ifeq ($(MAKECMDGOALS),test)
-GOTEST_ARGS ?= -v -race $(GOPKG)
-else
-  ifeq ($(MAKECMDGOALS),test-cover)
-  GOTEST_ARGS ?= -short -cover $(GOPKG)
-  endif
-endif
-
-COVER_THRESHOLD := $(shell grep '^name: cover' .github/workflows/ci-go-cover.yml | cut -c13-)
-
-.PHONY: test test-cover
-test test-cover: ; go test $(GOTEST_ARGS)
+.PHONY: test
+test:
+	go test -race $(GOTESTFLAGS) ./...
 
 presubmit:
 	@echo
-	@echo ">>> Check that the reported coverage figures are $(COVER_THRESHOLD)"
+	@echo ">>> Check that the reported coverage figures are above threshold"
 	@echo
 	$(MAKE) test-cover
 	@echo
@@ -39,8 +30,8 @@ licenses: ; @./scripts/licenses.sh
 .PHONY: help
 help:
 	@echo "Available targets:"
-	@echo "  * test:       run unit tests for $(GOPKG)"
-	@echo "  * test-cover: run unit tests and measure coverage for $(GOPKG)"
+	@echo "  * test:       run unit tests"
+	@echo "  * test-cover: run unit tests and measure coverage"
 	@echo "  * lint:       lint sources using default configuration"
 	@echo "  * lint-extra: lint sources using default configuration and some extra checkers"
 	@echo "  * presubmit:  check you are ready to push your local branch to remote"
