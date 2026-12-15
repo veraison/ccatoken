@@ -7,18 +7,8 @@ GOPKG := github.com/veraison/ccatoken
 GOPKG += github.com/veraison/ccatoken/platform
 GOPKG += github.com/veraison/ccatoken/realm
 
-GOLINT ?= golangci-lint
+include mk/lint.mk
 
-ifeq ($(MAKECMDGOALS),lint)
-GOLINT_ARGS ?= run --timeout=3m
-else
-  ifeq ($(MAKECMDGOALS),lint-extra)
-  GOLINT_ARGS ?= run --timeout=3m --issues-exit-code=0 -E dupl -E gocritic -E gosimple -E lll -E prealloc
-  endif
-endif
-
-.PHONY: lint lint-extra
-lint lint-extra: ; $(GOLINT) $(GOLINT_ARGS)
 
 ifeq ($(MAKECMDGOALS),test)
 GOTEST_ARGS ?= -v -race $(GOPKG)
