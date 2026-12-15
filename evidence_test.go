@@ -11,6 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/veraison/ccatoken/platform"
 	"github.com/veraison/ccatoken/realm"
+	"github.com/veraison/eat"
 	"github.com/veraison/go-cose"
 )
 
@@ -571,7 +572,7 @@ func TestEvidence_Validate_nagative(t *testing.T) {
 	require.NoError(t, err)
 
 	rc := (ev.RealmClaims).(*realm.Claims)
-	*rc.Challenge = nil
+	rc.Challenge = &eat.Nonce{}
 
 	err = ev.Validate()
 	assert.Contains(t, err.Error(), "realm challenge claim: wrong syntax")

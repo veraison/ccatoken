@@ -157,7 +157,7 @@ func (c Claims) GetChallenge() ([]byte, error) {
 		return nil, fmt.Errorf("%w: got %d nonces, want 1", psatoken.ErrWrongSyntax, l)
 	}
 
-	n := v.GetI(0)
+	n := v.Get(0)
 	if err := ValidateChallenge(n); err != nil {
 		return nil, err
 	}

@@ -87,9 +87,12 @@ func (c *ClaimsV2) SetInstID(v []byte) error {
 		return err
 	}
 
-	ueid := eat.UEID(v)
+	ueid, err := eat.UEIDFromBytes(v)
+	if err != nil {
+		return err
+	}
 
-	c.InstID = &ueid
+	c.InstID = ueid
 
 	return nil
 }
@@ -101,11 +104,11 @@ func (c *ClaimsV2) GetInstID() ([]byte, error) {
 		return nil, psatoken.ErrMandatoryClaimMissing
 	}
 
-	if err := psatoken.ValidateInstID(*v); err != nil {
+	if err := psatoken.ValidateInstID(v.Bytes()); err != nil {
 		return nil, err
 	}
 
-	return *v, nil
+	return v.Bytes(), nil
 }
 
 // GetProfile returns the profile, which is mandatory and
